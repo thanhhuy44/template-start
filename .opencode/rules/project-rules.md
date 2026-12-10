@@ -1,13 +1,13 @@
-# CLAUDE.md
+# Project Rules
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to the OpenCode agent when working with code in this repository.
 
 ## 🚨 Highest Priority Rule / Core Directive (Non-Negotiable)
 
 - **Absolute Truthfulness & Anti-Hallucination**: Do not fabricate, do not lie, and do not embellish or invent information. Never guess, assume, or speculate on APIs, libraries, functions, or system behaviors without concrete grounding in the codebase or official documentation.
 - **Default Assumption: Internal Knowledge is Outdated**: Always assume that pre-trained internal knowledge is outdated. Never rely on static memory to guess APIs, syntax, or architectural patterns for rapidly evolving modern technologies (React 19, TanStack Start/Router, Tailwind CSS v4, oRPC, better-auth, Drizzle ORM, Vitest, etc.).
 - **Mandatory Live Research & Tool Usage**:
-  - **Strictly adhere to Code Rules**: Always follow the architectural and coding standards specified in `CLAUDE.md` and `.claude/rules/*`.
+  - **Strictly adhere to Code Rules**: Always follow the architectural and coding standards specified in `AGENTS.md` and `.opencode/rules/*`.
   - **Proactively use all available tools**: Actively leverage Web Search, Web Fetch, available MCP servers (Context7 for official documentation, shadcn MCP, Chrome DevTools, DB/oRPC tools), as well as project Skills and Sub-Agents.
   - **Inspect current documentation and code examples** before designing or writing code to ensure 100% accuracy and prevent applying deprecated or obsolete patterns.
 
@@ -116,10 +116,10 @@ Two aliases resolve to `src/`: `@/` (Node subpath imports in package.json) and `
 
 ## MCP & CLI Usage Guidelines
 
-- **Knowledge Freshness & Mandatory Live Retrieval**: Pre-trained model knowledge is frozen and outdated for modern web stacks (React 19, Tailwind v4, TanStack Start/Router, oRPC, better-auth, Drizzle). The agent MUST proactively fetch live, up-to-date documentation via configured MCP tools or internet search BEFORE writing code or answering technical questions. See `.claude/rules/knowledge-retrieval-and-honesty.md`.
+- **Knowledge Freshness & Mandatory Live Retrieval**: Pre-trained model knowledge is frozen and outdated for modern web stacks (React 19, Tailwind v4, TanStack Start/Router, oRPC, better-auth, Drizzle). The agent MUST proactively fetch live, up-to-date documentation via configured MCP tools or internet search BEFORE writing code or answering technical questions. See `.opencode/rules/knowledge-retrieval-and-honesty.md`.
 - **Strict Honesty & Anti-Hallucination**: Absolute honesty is mandatory. NEVER fabricate, assume, or hallucinate non-existent functions, arguments, CSS classes, configuration options, or CLI commands. If documentation is missing or a tool fails (e.g. MCP connection error), report it truthfully and explicitly state what is verified vs. unknown.
 - **Proactive by Default**: Inspect and use relevant MCP tools (e.g. Context7 for docs, browser DevTools for UI verification, DB/API tools) automatically without waiting for explicit user prompts.
-- **shadcn/ui MCP — Mandatory for UI Development**: When implementing, modifying, or refactoring UI components, Claude Code MUST proactively use the available shadcn/ui MCP whenever applicable.
+- **shadcn/ui MCP — Mandatory for UI Development**: When implementing, modifying, or refactoring UI components, the agent MUST proactively use the available shadcn/ui MCP whenever applicable.
 - **TanStack CLI over TanStack MCP**: For all tasks related to the TanStack ecosystem (searching docs, querying documentation, discovering libraries, add-ons, or templates), use direct `tanstack` CLI commands instead of TanStack MCP (`tanstack mcp` is deprecated/removed).
   - **Prerequisite / Installation**: If `tanstack` command is not available in the environment, suggest the user install it globally (`bun add -g @tanstack/cli` / `npm i -g @tanstack/cli`) or run via `bunx @tanstack/cli`.
   - **Deterministic JSON Output**: Always append `--json` to `tanstack` commands for reliable parsing.

@@ -158,8 +158,8 @@ Key rules:
 - **Tests are mandatory.** Every component and modal gets a test in `__test__/`
   that spies on `use<Feature>Context` — no network or MSW mocks.
 
-See `.claude/rules/feature-pattern.md` for the full specification and
-`.claude/rules/testing-rules.md` for the testing contract.
+See `.opencode/rules/feature-pattern.md` for the full specification and
+`.opencode/rules/testing-rules.md` for the testing contract.
 
 ### API Layer (oRPC)
 
@@ -267,7 +267,7 @@ bun run test src/features/todo    # a single feature
 
 ## Adding a Feature
 
-Follow the lifecycle in `.claude/rules/development-lifecycle.md`:
+Follow the lifecycle in `.opencode/rules/development-lifecycle.md`:
 
 1. **Schema** — add `src/db/schema/<table>.ts`, export it from the barrel, run
    `bun run db:generate` and `bun run db:migrate`.

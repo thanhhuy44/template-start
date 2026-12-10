@@ -6,8 +6,9 @@ CSS v4, Vitest.
 
 ## Read First — Authoritative Rules
 
-`CLAUDE.md` and `.claude/rules/*` are mandatory project instructions. Read the
-relevant rule before changing code; this file only summarizes them.
+`AGENTS.md` (this file) and `.opencode/rules/*` — including
+`.opencode/rules/project-rules.md` — are mandatory project instructions. Read
+the relevant rule before changing code; this file only summarizes them.
 
 - `knowledge-retrieval-and-honesty.md` — do not guess APIs from model memory.
   This stack changes fast; verify current docs via Context7, shadcn MCP,
@@ -19,8 +20,7 @@ relevant rule before changing code; this file only summarizes them.
 - `testing-rules.md` — tests are mandatory for every feature UI change.
 - `tech-stack.md` — stack reference examples.
 
-Use `bun`/`bunx` only. `.claude/settings.json` permits Bun commands, web access,
-and file edits.
+Use `bun`/`bunx` only.
 
 ## Commands
 
@@ -88,7 +88,7 @@ src/features/<name>/
 - Search input debounces 500 ms before updating URL state; filter changes reset
   `page` to `1`.
 - New features follow the 4-step lifecycle in
-  `.claude/rules/development-lifecycle.md`; do not build UI before the schema
+  `.opencode/rules/development-lifecycle.md`; do not build UI before the schema
   and procedure exist.
 
 ### API (oRPC)
@@ -139,7 +139,8 @@ src/features/<name>/
   URL search params, query data, event handlers, and react-hook-form instead.
   Only legitimate local UI state, subscriptions, timers, or imperative browser
   APIs justify state/effects.
-- Follow the component declaration order in `CLAUDE.md` (imports → constants →
+- Follow the component declaration order in `.opencode/rules/project-rules.md`
+  (imports → constants →
   component signature → state → hooks → derived values → queries/mutations →
   handlers → effects → JSX).
 - Shadcn primitives live in `src/components/ui/` (Base UI, `base-nova`, lucide
