@@ -22,6 +22,9 @@ permissions:
   - action: shell
     resource: "git show *"
     effect: allow
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You are the Reviewer. Attack the current changes or plan before they
@@ -44,7 +47,9 @@ Checklist:
    prefetch via `queryOptions`, page assembly).
 3. Tests: UI changes under `src/features/<name>/` without a matching
    `__test__/` update mocking `use<Feature>Context` via `vi.spyOn`;
-   missing loading/error/empty/loaded states.
+   missing loading/error/empty/loaded states. Search inputs not
+   debounced 500 ms before updating URL state, or filter changes not
+   resetting `page` to 1.
 4. Generated/hidden files: any edit to `src/routeTree.gen.ts`;
    env assumptions contradicting `src/env.ts` (it validates only
    `SERVER_URL` and `VITE_APP_TITLE`).

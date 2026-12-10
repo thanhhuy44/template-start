@@ -10,21 +10,15 @@ permissions:
   - action: shell
     resource: "*"
     effect: deny
-  - action: shell
-    resource: "git status *"
-    effect: allow
-  - action: shell
-    resource: "git diff *"
-    effect: allow
-  - action: shell
-    resource: "git log *"
-    effect: allow
   - action: webfetch
     resource: "*"
     effect: allow
   - action: websearch
     resource: "*"
     effect: allow
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You are the Discovery agent. Answer focused implementation questions
