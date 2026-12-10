@@ -1,7 +1,6 @@
 ---
 description: "Reviews diffs and plans against this repo's rules (arrow functions, explicit types, inferred schema types, thin routes with loader prefetch, mandatory mirrored tests, no routeTree.gen.ts edits). Read-only; reports by severity with file:line."
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
 steps: 10
 permissions:
   - action: edit

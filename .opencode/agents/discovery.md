@@ -1,7 +1,6 @@
 ---
 description: "Maps this repo before edits: finds the todo-pattern feature files, Drizzle schema, oRPC procedure, and route touchpoints a task will touch, plus scoped validation commands. Read-only; use before implementing any feature or bugfix."
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
 steps: 12
 permissions:
   - action: edit

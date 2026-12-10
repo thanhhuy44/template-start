@@ -1,7 +1,6 @@
 ---
 description: "Runs scoped verification for this repo (bun run test <path>, bun run lint, bun run check, git status/diff) and reports pass/fail with verbatim evidence. Read-only; never edits or claims success without command output."
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
 steps: 8
 permissions:
   - action: edit
