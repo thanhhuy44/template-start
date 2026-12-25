@@ -19,10 +19,22 @@
       "dist/**",
       ".output/**",
       "node_modules/**",
-      "coverage/**",
+      "coverage/**"
     ],
   },
   "experimental": {
     "todo": true,
   },
+  "mcp": {
+    "servers": {
+      "shadcn": {
+        "type": "local",
+        "command": [
+          "npx",
+          "shadcn@latest",
+          "mcp"
+        ],
+      }
+    }
+  }
 }
