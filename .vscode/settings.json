@@ -1,9 +1,15 @@
 {
   "files.watcherExclude": {
-    "**/routeTree.gen.ts": true
+    "**/routeTree.gen.ts": true,
+    "node_modules": true,
+    "dist": true,
+    "drizzle": true
   },
   "search.exclude": {
-    "**/routeTree.gen.ts": true
+    "**/routeTree.gen.ts": true,
+    "node_modules": true,
+    "dist": true,
+    "drizzle": true
   },
   "files.readonlyInclude": {
     "**/routeTree.gen.ts": true
